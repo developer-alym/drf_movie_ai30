@@ -1,0 +1,31 @@
+from django.contrib import admin
+from .models import (UserProfile, Country, Genre, Director,
+                     Actor, Movie, MovieLanguage, MovieMoments, Review, Favorite)
+
+
+class MovieLanguageInline(admin.TabularInline):
+    model = MovieLanguage
+    extra = 1
+
+class MovieMomentsInline(admin.TabularInline):
+    model = MovieMoments
+    extra = 1
+
+
+class MovieAdmin(admin.ModelAdmin):
+    inlines = [MovieLanguageInline, MovieMomentsInline]
+
+
+
+
+
+admin.site.register(UserProfile)
+admin.site.register(Country)
+admin.site.register(Genre)
+admin.site.register(Director)
+admin.site.register(Actor)
+admin.site.register(Movie, MovieAdmin)
+admin.site.register(Review)
+admin.site.register(Favorite)
+
+
